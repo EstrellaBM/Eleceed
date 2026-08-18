@@ -1,0 +1,87 @@
+.card_container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 24px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #00f2fa;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: relative;
+  perspective: 1000px;
+}
+
+.card_title {
+  font-size: 1.2rem;
+  margin: 0;
+  font-family: sans-serif;
+  color: #000000;
+}
+
+.card_images_container {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  cursor: pointer;
+  border-radius: 6px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+}
+
+.card.card--flipped .card_images_container {
+  transform: rotateY(180deg);
+}
+
+.card_image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  backface-visibility: hidden;
+}
+
+.card_image--front {
+  z-index: 2;
+}
+
+.card_image--mirror {
+  transform: rotateY(180deg);
+}
+
+.card_description {
+  font-size: 0.95rem;
+  color: #050505;
+  margin: 0;
+  font-family: sans-serif;
+}
+
+.card_like-button {
+  background-color: #003d80;
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: sans-serif;
+  font-size: 0.9rem;
+  transition: background-color 0.3s ease;
+}
+
+.card_like-button:hover {
+  background-color: #003d80;
+}
+
+.card_like-button_active {
+  background-color: #003d80;
+}
